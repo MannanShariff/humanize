@@ -661,3 +661,39 @@ def roman(value: int) -> str:
         count, value = divmod(value, number)
         parts.append(symbol * count)
     return "".join(parts)
+
+
+def percentage(value: NumberOrString, precision: int = 1) -> str:
+    """Return a fraction as a percentage string.
+
+    Examples:
+        ```pycon
+        >>> percentage(0.125)
+        '12.5%'
+        >>> percentage(1)
+        '100.0%'
+        >>> percentage(0.5, precision=0)
+        '50%'
+        >>> percentage("foo")
+        'foo'
+        >>> percentage(None)
+        'None'
+
+        ```
+
+    Args:
+        value (int, float, str): Fraction to format, where 1 means 100%.
+        precision (int): Number of decimal places to show.
+
+    Returns:
+        str: The percentage, or `str(value)` if `value` is not a number.
+    """
+    import math
+
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if not math.isfinite(number):
+        return _format_not_finite(number)
+    return f"{number * 100:.{int(precision)}f}%"

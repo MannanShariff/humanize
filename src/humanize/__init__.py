@@ -22,6 +22,7 @@ from humanize.number import (
     intword,
     metric,
     ordinal,
+    percentage,
     roman,
     scientific,
 )
@@ -54,6 +55,7 @@ __all__ = [
     "naturaltime",
     "ordinal",
     "parse_size",
+    "percentage",
     "precisedelta",
     "roman",
     "scientific",
