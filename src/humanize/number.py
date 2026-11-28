@@ -458,6 +458,36 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
     return part1 + " x 10" + str(int(part2)).translate(_SUPERSCRIPT_TRANS)
 
 
+def percentage(value: NumberOrString, precision: int = 1) -> str:
+    """Return a fraction formatted as a percentage.
+
+    Examples:
+        ```pycon
+        >>> percentage(0.125)
+        '12.5%'
+        >>> percentage(1)
+        '100.0%'
+        >>> percentage(0.5, precision=0)
+        '50%'
+        >>> percentage("foo")
+        'foo'
+
+        ```
+
+    Args:
+        value (int, float, str): Fraction to format (1 means 100%).
+        precision (int): Number of decimal places to show.
+
+    Returns:
+        str: The percentage string, or `str(value)` if it isn't a number.
+    """
+    try:
+        number = float(value)
+    except (ValueError, TypeError):
+        return str(value)
+    return f"{number * 100:.{int(precision)}f}%"
+
+
 def clamp(
     value: float | None,
     format: str | Callable[[float], str] = "{:}",

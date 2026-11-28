@@ -407,3 +407,21 @@ def test_roman(test_input: int, expected: str) -> None:
 def test_roman_out_of_range(test_input: int) -> None:
     with pytest.raises(ValueError):
         humanize.roman(test_input)
+
+
+@pytest.mark.parametrize(
+    "args, kwargs, expected",
+    [
+        ([0.125], {}, "12.5%"),
+        ([1], {}, "100.0%"),
+        ([0.5], {"precision": 0}, "50%"),
+    ],
+)
+def test_percentage(
+    args: list[float], kwargs: dict[str, int], expected: str
+) -> None:
+    assert humanize.percentage(*args, **kwargs) == expected
+
+
+def test_percentage_not_a_number() -> None:
+    assert humanize.percentage("foo") == "foo"
