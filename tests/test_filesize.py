@@ -101,3 +101,38 @@ def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> 
         test_args[0] = f"-{test_args[0]}"
 
     assert humanize.naturalsize(*test_args) == "-" + expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("1.5 MB", 1_500_000),
+        ("300 kB", 300_000),
+        ("2 GiB", 2 * 1024**3),
+        ("512 B", 512),
+        ("1 kB", 1000),
+        ("1 MB", 1000**2),
+        ("1 GB", 1000**3),
+        ("1 TB", 1000**4),
+        ("1 KiB", 1024),
+        ("1 MiB", 1024**2),
+        ("1 GiB", 1024**3),
+        ("1 TiB", 1024**4),
+        ("1 kb", 1000),
+        ("1 KB", 1000),
+        ("1 kib", 1024),
+        ("1 GIB", 1024**3),
+        ("1.5MB", 1_500_000),
+        ("2GiB", 2 * 1024**3),
+        ("512B", 512),
+        ("512", 512),
+    ],
+)
+def test_parse_size(text: str, expected: int) -> None:
+    assert humanize.parse_size(text) == expected
+
+
+@pytest.mark.parametrize("text", ["", "MB", "abc", "1.5 XB", "1 2 MB", "1..5 MB"])
+def test_parse_size_invalid(text: str) -> None:
+    with pytest.raises(ValueError):
+        humanize.parse_size(text)
