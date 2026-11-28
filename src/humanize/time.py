@@ -26,7 +26,6 @@ __all__ = [
     "naturaldelta",
     "naturaltime",
     "precisedelta",
-    "short_duration",
 ]
 
 
@@ -700,49 +699,3 @@ def _rounding_by_fmt(format: str, value: float) -> float | int:
         value = float(result)
 
     return value
-
-
-def short_duration(seconds: float | dt.timedelta) -> str:
-    """Return a compact duration using its two largest units.
-
-    Examples:
-        ```pycon
-        >>> short_duration(45)
-        '45s'
-        >>> short_duration(3900)
-        '1h 5m'
-        >>> short_duration(183600)
-        '2d 3h'
-        >>> short_duration(0)
-        '0s'
-
-        ```
-
-    Args:
-        seconds (int, float or datetime.timedelta): The duration, in seconds if
-            numeric. Fractional seconds are truncated.
-
-    Returns:
-        str: The duration, e.g. "1h 5m".
-
-    Raises:
-        ValueError: If the duration is negative.
-    """
-    import datetime as dt
-
-    if isinstance(seconds, dt.timedelta):
-        seconds = seconds.total_seconds()
-    if seconds < 0:
-        msg = "duration must not be negative"
-        raise ValueError(msg)
-
-    remaining = int(seconds)
-    parts = []
-    for suffix, size in (("d", 86400), ("h", 3600), ("m", 60), ("s", 1)):
-        amount, remaining = divmod(remaining, size)
-        parts.append((amount, suffix))
-
-    while len(parts) > 1 and parts[0][0] == 0:
-        parts.pop(0)
-    shown = [f"{amount}{suffix}" for amount, suffix in parts[:2] if amount]
-    return " ".join(shown) or "0s"
