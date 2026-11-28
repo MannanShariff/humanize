@@ -882,3 +882,23 @@ def test_time_unit() -> None:
 )
 def test_rounding_by_fmt(fmt: str, value: float, expected: float) -> None:
     assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "seconds, expected",
+    [
+        (45, "45s"),
+        (3900, "1h 5m"),
+        (183600, "2d 3h"),
+        (0, "0s"),
+        (3900.0, "1h 5m"),
+        (dt.timedelta(seconds=3900), "1h 5m"),
+    ],
+)
+def test_short_duration(seconds: float | dt.timedelta, expected: str) -> None:
+    assert humanize.short_duration(seconds) == expected
+
+
+def test_short_duration_negative() -> None:
+    with pytest.raises(ValueError):
+        humanize.short_duration(-1)

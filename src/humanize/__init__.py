@@ -32,6 +32,7 @@ from humanize.time import (
     naturaldelta,
     naturaltime,
     precisedelta,
+    short_duration,
 )
 
 from ._version import __version__
@@ -59,5 +60,6 @@ __all__ = [
     "precisedelta",
     "roman",
     "scientific",
+    "short_duration",
     "thousands_separator",
 ]
