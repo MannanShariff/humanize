@@ -697,3 +697,44 @@ def percentage(value: NumberOrString, precision: int = 1) -> str:
     if not math.isfinite(number):
         return _format_not_finite(number)
     return f"{number * 100:.{int(precision)}f}%"
+
+
+def compact_number(value: float) -> str:
+    """Return a number in short form with a K, M, B or T suffix.
+
+    One decimal place is shown, and dropped when it is zero.
+
+    Examples:
+        ```pycon
+        >>> compact_number(950)
+        '950'
+        >>> compact_number(1234)
+        '1.2K'
+        >>> compact_number(3_400_000)
+        '3.4M'
+        >>> compact_number(1_000_000_000)
+        '1B'
+        >>> compact_number(-1500)
+        '-1.5K'
+
+        ```
+
+    Args:
+        value (int, float): Number to format.
+
+    Returns:
+        str: The compact number.
+    """
+    sign = "-" if value < 0 else ""
+    number = abs(value)
+    suffixes = ["", "K", "M", "B", "T"]
+    index = 0
+    while number >= 1000 and index < len(suffixes) - 1:
+        number /= 1000
+        index += 1
+    rounded = round(number, 1)
+    if rounded >= 1000 and index < len(suffixes) - 1:
+        rounded = round(rounded / 1000, 1)
+        index += 1
+    text = f"{rounded:.1f}".removesuffix(".0") if index else f"{round(number):d}"
+    return f"{sign}{text}{suffixes[index]}"

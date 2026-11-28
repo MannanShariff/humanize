@@ -421,3 +421,17 @@ def test_roman_out_of_range(test_input: int) -> None:
 )
 def test_percentage(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.percentage(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [
+        (950, "950"),
+        (1234, "1.2K"),
+        (3_400_000, "3.4M"),
+        (1_000_000_000, "1B"),
+        (-1500, "-1.5K"),
+    ],
+)
+def test_compact_number(test_input: int, expected: str) -> None:
+    assert humanize.compact_number(test_input) == expected
