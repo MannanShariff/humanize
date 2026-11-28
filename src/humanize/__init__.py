@@ -22,6 +22,7 @@ from humanize.number import (
     intword,
     metric,
     ordinal,
+    roman,
     scientific,
 )
 from humanize.time import (
@@ -53,6 +54,7 @@ __all__ = [
     "naturaltime",
     "ordinal",
     "precisedelta",
+    "roman",
     "scientific",
     "thousands_separator",
 ]

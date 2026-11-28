@@ -377,3 +377,33 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_metric(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.metric(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [
+        (1, "I"),
+        (3, "III"),
+        (4, "IV"),
+        (5, "V"),
+        (9, "IX"),
+        (14, "XIV"),
+        (40, "XL"),
+        (49, "XLIX"),
+        (90, "XC"),
+        (400, "CD"),
+        (444, "CDXLIV"),
+        (900, "CM"),
+        (1994, "MCMXCIV"),
+        (2024, "MMXXIV"),
+        (3999, "MMMCMXCIX"),
+    ],
+)
+def test_roman(test_input: int, expected: str) -> None:
+    assert humanize.roman(test_input) == expected
+
+
+@pytest.mark.parametrize("test_input", [0, -1, 4000, 10_000])
+def test_roman_out_of_range(test_input: int) -> None:
+    with pytest.raises(ValueError):
+        humanize.roman(test_input)

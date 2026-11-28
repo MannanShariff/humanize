@@ -612,3 +612,52 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
         space = " "
 
     return f"{value_}{space}{ordinal_}{unit}"
+
+
+def roman(value: int) -> str:
+    """Convert an integer from 1 to 3999 to Roman numerals.
+
+    Examples:
+        ```pycon
+        >>> roman(4)
+        'IV'
+        >>> roman(1994)
+        'MCMXCIV'
+        >>> roman(3999)
+        'MMMCMXCIX'
+
+        ```
+
+    Args:
+        value (int): Integer to convert, from 1 to 3999 inclusive.
+
+    Returns:
+        str: The Roman numeral representation of `value`.
+
+    Raises:
+        ValueError: If `value` is outside the range 1 to 3999.
+    """
+    if not 1 <= value <= 3999:
+        msg = f"roman() value must be between 1 and 3999, got {value!r}"
+        raise ValueError(msg)
+
+    numerals = (
+        (1000, "M"),
+        (900, "CM"),
+        (500, "D"),
+        (400, "CD"),
+        (100, "C"),
+        (90, "XC"),
+        (50, "L"),
+        (40, "XL"),
+        (10, "X"),
+        (9, "IX"),
+        (5, "V"),
+        (4, "IV"),
+        (1, "I"),
+    )
+    parts = []
+    for number, symbol in numerals:
+        count, value = divmod(value, number)
+        parts.append(symbol * count)
+    return "".join(parts)
