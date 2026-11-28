@@ -435,3 +435,17 @@ def test_percentage(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_compact_number(test_input: int, expected: str) -> None:
     assert humanize.compact_number(test_input) == expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
+        ([1, "file"], "1 file"),
+        ([3, "file"], "3 files"),
+        ([2, "box"], "2 boxes"),
+        ([2, "child", "children"], "2 children"),
+        ([1234, "file"], "1,234 files"),
+    ],
+)
+def test_pluralize(test_args: list[typing.Any], expected: str) -> None:
+    assert humanize.pluralize(*test_args) == expected

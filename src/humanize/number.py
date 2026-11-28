@@ -738,3 +738,43 @@ def compact_number(value: float) -> str:
         index += 1
     text = f"{rounded:.1f}".removesuffix(".0") if index else f"{round(number):d}"
     return f"{sign}{text}{suffixes[index]}"
+
+
+def pluralize(count: int, word: str, plural: str | None = None) -> str:
+    """Return a count followed by the singular or plural form of a word.
+
+    The count is formatted with `intcomma`. When no plural is given, "es" is
+    added to words ending in s, x, z, ch or sh, and "s" to all others.
+
+    Examples:
+        ```pycon
+        >>> pluralize(1, "file")
+        '1 file'
+        >>> pluralize(3, "file")
+        '3 files'
+        >>> pluralize(2, "box")
+        '2 boxes'
+        >>> pluralize(2, "child", "children")
+        '2 children'
+        >>> pluralize(1234, "file")
+        '1,234 files'
+
+        ```
+
+    Args:
+        count (int): The number of items.
+        word (str): The singular form of the word.
+        plural (str, optional): The plural form, if not regular.
+
+    Returns:
+        str: The count and the correctly inflected word.
+    """
+    if count == 1:
+        form = word
+    elif plural is not None:
+        form = plural
+    elif word.endswith(("s", "x", "z", "ch", "sh")):
+        form = word + "es"
+    else:
+        form = word + "s"
+    return f"{intcomma(count)} {form}"
