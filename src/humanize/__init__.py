@@ -11,7 +11,7 @@ __lazy_modules__ = {
     "humanize.time",
 }
 
-from humanize.filesize import naturalsize
+from humanize.filesize import naturalsize, parse_size
 from humanize.i18n import activate, deactivate, decimal_separator, thousands_separator
 from humanize.lists import natural_list
 from humanize.number import (
@@ -53,6 +53,7 @@ __all__ = [
     "naturalsize",
     "naturaltime",
     "ordinal",
+    "parse_size",
     "precisedelta",
     "roman",
     "scientific",

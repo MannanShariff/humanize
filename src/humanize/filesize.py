@@ -109,3 +109,62 @@ def naturalsize(
     space = "" if gnu else " "
     ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
     return ret
+
+
+_SIZE_MULTIPLIERS = {
+    "b": 1,
+    "kb": 1000,
+    "mb": 1000**2,
+    "gb": 1000**3,
+    "tb": 1000**4,
+    "kib": 1024,
+    "mib": 1024**2,
+    "gib": 1024**3,
+    "tib": 1024**4,
+}
+
+
+def parse_size(text: str) -> int:
+    """Parse a human-readable file size into a whole number of bytes.
+
+    This is the reverse of `naturalsize`. Decimal units (kB, MB, GB, TB) are
+    powers of 1000 and binary units (KiB, MiB, GiB, TiB) are powers of 1024.
+    Units are case-insensitive, the space before the unit is optional and a
+    bare number is read as bytes.
+
+    Examples:
+        ```pycon
+        >>> parse_size("1.5 MB")
+        1500000
+        >>> parse_size("300 kB")
+        300000
+        >>> parse_size("2 GiB")
+        2147483648
+        >>> parse_size("512 B")
+        512
+
+        ```
+
+    Args:
+        text (str): The size to parse.
+
+    Returns:
+        int: The size in bytes.
+
+    Raises:
+        ValueError: If `text` is not a recognised size.
+    """
+    import re
+    from decimal import ROUND_HALF_UP, Decimal
+
+    match = re.fullmatch(r"\s*(\d+(?:\.\d+)?|\.\d+)\s*([A-Za-z]*)\s*", str(text))
+    if not match:
+        msg = f"Invalid size: {text!r}"
+        raise ValueError(msg)
+    number, unit = match.groups()
+    multiplier = _SIZE_MULTIPLIERS.get(unit.lower() or "b")
+    if multiplier is None:
+        msg = f"Invalid size unit: {text!r}"
+        raise ValueError(msg)
+    size = Decimal(number) * multiplier
+    return int(size.to_integral_value(rounding=ROUND_HALF_UP))
