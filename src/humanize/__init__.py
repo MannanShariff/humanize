@@ -24,6 +24,7 @@ from humanize.number import (
     metric,
     ordinal,
     percentage,
+    pluralize,
     roman,
     scientific,
 )
@@ -59,6 +60,7 @@ __all__ = [
     "ordinal",
     "parse_size",
     "percentage",
+    "pluralize",
     "precisedelta",
     "roman",
     "scientific",
