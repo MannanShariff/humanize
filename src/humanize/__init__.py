@@ -17,6 +17,7 @@ from humanize.lists import natural_list
 from humanize.number import (
     apnumber,
     clamp,
+    compact_number,
     fractional,
     intcomma,
     intword,
@@ -42,6 +43,7 @@ __all__ = [
     "activate",
     "apnumber",
     "clamp",
+    "compact_number",
     "deactivate",
     "decimal_separator",
     "fractional",

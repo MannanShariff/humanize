@@ -425,3 +425,17 @@ def test_percentage(
 
 def test_percentage_not_a_number() -> None:
     assert humanize.percentage("foo") == "foo"
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (950, "950"),
+        (1234, "1.2K"),
+        (3_400_000, "3.4M"),
+        (1_000_000_000, "1B"),
+        (-1500, "-1.5K"),
+    ],
+)
+def test_compact_number(value: int, expected: str) -> None:
+    assert humanize.compact_number(value) == expected

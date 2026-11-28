@@ -488,6 +488,45 @@ def percentage(value: NumberOrString, precision: int = 1) -> str:
     return f"{number * 100:.{int(precision)}f}%"
 
 
+def compact_number(value: float) -> str:
+    """Return a number in compact form with a K/M/B/T suffix.
+
+    One decimal place is shown, and dropped when it is `.0`.
+
+    Examples:
+        ```pycon
+        >>> compact_number(950)
+        '950'
+        >>> compact_number(1234)
+        '1.2K'
+        >>> compact_number(3_400_000)
+        '3.4M'
+        >>> compact_number(1_000_000_000)
+        '1B'
+        >>> compact_number(-1500)
+        '-1.5K'
+
+        ```
+
+    Args:
+        value (int, float): Number to format.
+
+    Returns:
+        str: The compact number string.
+    """
+    sign = "-" if value < 0 else ""
+    number = abs(value)
+    suffixes = ["", "K", "M", "B", "T"]
+    index = 0
+    while index < len(suffixes) - 1 and round(number, 1) >= 1000:
+        number /= 1000
+        index += 1
+    text = f"{number:.1f}"
+    if text.endswith(".0"):
+        text = text[:-2]
+    return f"{sign}{text}{suffixes[index]}"
+
+
 def clamp(
     value: float | None,
     format: str | Callable[[float], str] = "{:}",
